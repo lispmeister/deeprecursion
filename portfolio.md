@@ -34,7 +34,7 @@ A control layer for AI-era infrastructure. It combines signed contracts, policy 
 
 A maintenance layer for long-running Elixir systems. It makes intent, safety rules, runtime state, simulation, and review visible to AI maintainers without giving them unchecked authority. [Source](https://github.com/lispmeister/aether)
 
-## How the work stays honest
+## How I work 
 
 1. Write the contract: state the purpose, limits, inputs, and pass conditions before the agent acts.
 2. Separate the judge: use tests, fixed acceptance vectors, policy checks, or review outside the agent that made the change.
