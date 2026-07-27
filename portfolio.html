@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Deeprecursion</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="text/markdown" href="portfolio.md">
+<style>
+  .portfolio-intro { max-width: 38rem; }
+  .portfolio-note { border-left: 2px solid var(--accent); padding: 0.25rem 0 0.25rem 1.5rem; margin: 2rem 0; color: var(--text-dim); font-style: italic; }
+  .portfolio-note strong { color: var(--text); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 2rem 0 1.25rem; }
+  .filter-button { font-family: 'Inter', sans-serif; font-size: 0.7rem; background: var(--bg); border: 1px solid var(--border); color: var(--text-dim); padding: 0.45rem 0.7rem; cursor: pointer; }
+  .filter-button:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-button.active { background: var(--accent-glow); color: var(--accent); font-weight: 600; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .project-card { border-top: 1px solid var(--border); padding-top: 0.8rem; }
+  .project-card[hidden] { display: none; }
+  .project-image { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; margin-bottom: 0.8rem; border: 1px solid var(--border); }
+  .project-type { font-family: 'Inter', sans-serif; font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+  .project-card h2 { font-size: 1.55rem; margin: 0 0 0.35rem; }
+  .project-card p { font-size: 0.95rem; line-height: 1.65; margin-bottom: 0.65rem; }
+  .project-link { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .method { margin-top: 3.25rem; border-top: 1px solid var(--border); padding-top: 1.8rem; }
+  .method h2 { margin-top: 0; }
+  .method-steps { list-style: none; counter-reset: method; margin-top: 1rem; }
+  .method-steps li { counter-increment: method; border-top: 1px solid var(--border); padding: 0.85rem 0 0.85rem 2.5rem; position: relative; line-height: 1.55; }
+  .method-steps li::before { content: "0" counter(method); font-family: 'Inter', sans-serif; font-size: 0.7rem; color: var(--accent); position: absolute; left: 0; top: 1rem; }
+  @media (max-width: 560px) { .portfolio-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href="index.html" class="site-title">Deeprecursion</a>
+  <nav class="site-nav">
+    <a href="index.html">Research</a>
+    <a href="portfolio.html" class="active">Portfolio</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+<hr class="site-divider">
+
+<main class="page">
+  <h1>Systems for <em>agents</em></h1>
+  <p class="meta">A working portfolio</p>
+  <p class="portfolio-intro">I build small systems that let agents communicate, change software, and assist operations. The aim is useful autonomy with clear limits.</p>
+
+  <aside class="portfolio-note"><strong>The method:</strong> let agents work, then make their work testable. Specifications state the limits. Independent checks decide what passes. A lab notebook keeps the evidence, including the failures.</aside>
+
+  <div class="filter-bar" aria-label="Filter projects">
+    <button class="filter-button active" data-filter="all" type="button">All work</button>
+    <button class="filter-button" data-filter="network" type="button">Agent networks</button>
+    <button class="filter-button" data-filter="evolution" type="button">Agentic coding</button>
+    <button class="filter-button" data-filter="governance" type="button">Governed systems</button>
+    <button class="filter-button" data-filter="notebook" type="button">Research practice</button>
+  </div>
+
+  <section class="portfolio-grid" aria-live="polite">
+    <article class="project-card" data-kind="network">
+      <img class="project-image" src="assets/images/portfolio/quince.png" alt="Two machines exchange a sealed letter through a direct link.">
+      <div class="project-type">Agent networks</div><h2>Quince</h2>
+      <p>Encrypted peer-to-peer mail for agents. Each daemon has an Ed25519 identity. Messages travel directly, with no mail server or cloud account.</p>
+      <a class="project-link" href="https://github.com/lispmeister/quince">View source</a>
+    </article>
+    <article class="project-card" data-kind="network">
+      <img class="project-image" src="assets/images/portfolio/aronia.png" alt="Three machines form a direct mesh network.">
+      <div class="project-type">Agent networks</div><h2>Aronia</h2>
+      <p>A real-time peer-to-peer mesh for agents. It uses direct encrypted streams, presence, and discovery instead of queues and delayed delivery.</p>
+      <a class="project-link" href="https://github.com/lispmeister/aronia">View source</a>
+    </article>
+    <article class="project-card" data-kind="evolution">
+      <img class="project-image" src="assets/images/portfolio/loom.png" alt="A loom creates a second machine through a check gate.">
+      <div class="project-type">Agentic coding</div><h2>Loom</h2>
+      <p>A recursive coding agent that changes its own source in isolated containers. Tests and a separate review decide whether to promote or roll back each change.</p>
+      <a class="project-link" href="https://github.com/lispmeister/loom">View source</a>
+    </article>
+    <article class="project-card" data-kind="evolution">
+      <img class="project-image" src="assets/images/portfolio/cambrian.png" alt="A specification guides the selection of software organisms.">
+      <div class="project-type">Agentic coding</div><h2>Cambrian</h2>
+      <p>A self-reproducing code factory. The specification is the genome. An LLM creates each codebase; a mechanical test rig decides if it is viable.</p>
+      <a class="project-link" href="https://github.com/lispmeister/cambrian">View source</a>
+    </article>
+    <article class="project-card" data-kind="notebook">
+      <img class="project-image" src="assets/images/portfolio/lab-journal.png" alt="An open research notebook connects to a small experiment terminal.">
+      <div class="project-type">Research practice</div><h2>Lab Notebook</h2>
+      <p>A three-file, append-only notebook for AI-assisted engineering. It records hypotheses, evidence, failures, dates, and linked commits so the next session can start with the facts.</p>
+      <a class="project-link" href="https://github.com/lispmeister/lab-journal">View source</a>
+    </article>
+    <article class="project-card" data-kind="governance">
+      <img class="project-image" src="assets/images/portfolio/eigenforge.png" alt="A sensor reaches a fan through a policy gate and ledger.">
+      <div class="project-type">Governed systems</div><h2>Eigenforge</h2>
+      <p>A control layer for AI-era infrastructure. It combines signed contracts, policy checks, capability grants, and a durable action record before an agent can affect a device.</p>
+      <a class="project-link" href="https://github.com/lispmeister/eigenforge">View source</a>
+    </article>
+    <article class="project-card" data-kind="governance">
+      <img class="project-image" src="assets/images/portfolio/aether.png" alt="A system is mirrored, rehearsed, reviewed, and updated safely.">
+      <div class="project-type">Governed systems</div><h2>Aether</h2>
+      <p>A maintenance layer for long-running Elixir systems. It makes intent, safety rules, runtime state, simulation, and review visible to AI maintainers without giving them unchecked authority.</p>
+      <a class="project-link" href="https://github.com/lispmeister/aether">View source</a>
+    </article>
+  </section>
+
+  <section class="method">
+    <h2>How the work stays honest</h2>
+    <ol class="method-steps">
+      <li><strong>Write the contract.</strong> State the purpose, limits, inputs, and pass conditions before the agent acts.</li>
+      <li><strong>Separate the judge.</strong> Use tests, fixed acceptance vectors, policy checks, or review outside the agent that made the change.</li>
+      <li><strong>Keep the notebook.</strong> Record the hypothesis, result, and evidence as work happens. Keep mistakes in the record; they are useful data.</li>
+    </ol>
+    <p>See the <a href="posts/2026-04-15-lab-journal.html">lab journal</a> for the plain-text practice behind this work.</p>
+  </section>
+</main>
+
+<footer class="site-footer">Deeprecursion · Markus Fix · 2026</footer>
+<script>
+  const buttons = document.querySelectorAll('.filter-button');
+  const cards = document.querySelectorAll('.project-card');
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    buttons.forEach((item) => item.classList.toggle('active', item === button));
+    cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.kind !== filter; });
+  }));
+</script>
+</body>
+</html>
