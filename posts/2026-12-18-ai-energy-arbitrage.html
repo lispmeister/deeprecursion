@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Looking for 500 MW at Retired Power Plants &mdash; Deeprecursion</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="text/markdown" href="2026-12-18-ai-energy-arbitrage.md">
+<style>
+  h1, h2 { text-wrap: balance; }
+  .page p, .abstract { text-wrap: pretty; }
+  .page code { overflow-wrap: anywhere; }
+  .overview { margin: 1.75rem 0 2.25rem; }
+  .overview a, .overview img { display: block; }
+  .overview a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .overview img { width: 100%; height: auto; }
+  .overview figcaption {
+    margin-top: 0.7rem;
+    color: var(--text-dim);
+    font: 400 0.8rem/1.55 'Inter', sans-serif;
+    text-wrap: pretty;
+  }
+  .demo {
+    margin: 1.75rem 0 2.25rem;
+    padding: 1.25rem 0;
+    border-block: 1px solid var(--border);
+    font: 400 0.83rem/1.5 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-dim);
+    scroll-margin-top: 1.5rem;
+  }
+  .demo strong { color: var(--text); }
+  .demo figcaption {
+    margin-bottom: 0.65rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .choices { display: flex; gap: 0.5rem; }
+  .choices button {
+    flex: 1;
+    padding: 0.6rem 0.25rem;
+    min-height: 2.75rem;
+    background: var(--bg);
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    font: 400 0.8rem/1.35 'Inter', sans-serif;
+    cursor: pointer;
+  }
+  .choices button:hover { border-color: var(--accent); color: var(--accent); }
+  .choices button[aria-pressed="true"] {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .demo :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .timeline {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    column-gap: 0.5rem;
+    align-items: center;
+    margin: 1.25rem 0 1rem;
+    font-size: 0.78rem;
+  }
+  .timeline small { display: block; font-size: 0.72rem; }
+  .lane, .years { position: relative; }
+  .years { height: 1.65rem; font-size: 0.72rem; }
+  .years span { position: absolute; transform: translateX(-50%); }
+  .years span:first-child { left: 0; transform: none; }
+  .years span:last-child { right: 0; transform: none; }
+  .lane {
+    height: 3.3rem;
+    display: grid;
+    gap: 0.22rem;
+    align-content: center;
+    background: linear-gradient(to right,
+      transparent var(--nov13), var(--border) var(--nov13) calc(var(--nov13) + 1px),
+      transparent calc(var(--nov13) + 1px) var(--jul17), var(--border) var(--jul17) calc(var(--jul17) + 1px),
+      transparent calc(var(--jul17) + 1px));
+  }
+  .lane i { height: 0.33rem; background: var(--text-dim); border-radius: 0 2px 2px 0; }
+  .lane.gas i { background: var(--accent); border-radius: 2px 0 0 2px; }
+  #sutton[data-match="id"] .gas i { visibility: hidden; }
+  #sutton[data-match="id"] .gas strong { font-weight: 400; color: var(--text-dim); }
+  #sutton[data-match="id"] .lane.gas::after {
+    content: 'Excluded by ID';
+    position: absolute;
+    right: 0;
+    align-self: center;
+    font-size: 0.73rem;
+    background: var(--bg);
+    padding-left: 0.5rem;
+  }
+  .timeline .gas strong { color: var(--accent); }
+  .result { margin-top: 1rem; line-height: 1.6; }
+  .comparison { margin-top: 1.15rem; }
+  .tally { display: flex; justify-content: space-between; gap: 0.25rem; align-items: baseline; }
+  .tally strong { font-size: 0.95rem; }
+  .track { margin: 0.35rem 0 1rem; height: 0.72rem; background: var(--surface2); }
+  .track span { display: block; height: 100%; background: var(--text-dim); }
+  #revised .track span { background: var(--accent); }
+  .demo summary { color: var(--accent); cursor: pointer; font-weight: 600; padding-block: 0.75rem; }
+  .demo details { margin: 0.25rem 0 -0.75rem; }
+  .demo table { font-size: 0.8rem; margin: 0 0 0.75rem; }
+  .demo th, .demo td { padding: 0.4rem; }
+  .demo :is(th, td):not(:first-child) { text-align: right; }
+  .demo tr.lake { background: var(--accent-glow); font-weight: 600; }
+  @media (max-width: 520px) {
+    .choices { gap: 0.35rem; }
+    .choices button { font-size: 0.74rem; }
+    .timeline { grid-template-columns: 4.1rem 1fr; font-size: 0.73rem; }
+    .years, .timeline small { font-size: 0.66rem; }
+    .tally, .tally strong, .demo table { font-size: 0.75rem; }
+    .demo th, .demo td { padding-inline: 0.25rem; }
+  }
+  @media (max-width: 370px) {
+    #watchlist .choices { display: grid; grid-template-columns: 1fr 1fr; }
+    .tally { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../index.html" class="site-title">Deeprecursion</a>
+  <nav class="site-nav">
+    <a href="../index.html">Research</a>
+    <a href="../portfolio.html">Portfolio</a>
+    <a href="../about.html">About</a>
+  </nav>
+</header>
+<hr class="site-divider">
+
+<main class="page">
+  <h1>Looking for 500 MW at Retired Power Plants</h1>
+  <p class="meta">AI Infrastructure &middot; December 18, 2026</p>
+
+  <div class="abstract">According to the first version of our map, there was “nothing left on site” at the Sutton power plant in Wilmington, North Carolina. We’d missed five operating generators.</div>
+
+  <p>All five were in the spreadsheet we’d used to draw the map.</p>
+
+  <p>We were looking for sites in the US where we could draw a total of 500 MW to run AI data centers. Would it be quicker to bring the computers to an existing switchyard than to bring a new transmission line to the computers?</p>
+
+  <p>That’s the bet behind <a href="https://lispmeister.github.io/AI-energy-arbitrage-opportunities/">AI Energy Arbitrage Opportunities</a>. We started with retired power plants. We also went looking for factories that had stopped reporting emissions to the EPA and wind and solar farms that had generated unusually little electricity for their size. Of the <strong>980 records</strong> our <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities">Python scripts</a> turned up on December 12, 977 had coordinates.</p>
+
+  <figure class="overview">
+    <a href="https://lispmeister.github.io/AI-energy-arbitrage-opportunities/">
+      <img src="../assets/images/ai-energy-arbitrage-overview.png" width="1984" height="1142" alt="US energy site map with dense clusters in the Midwest, along the East Coast and around the Gulf of Mexico. Open the project page.">
+    </a>
+    <figcaption>Red circles mark coal plants and gold circles mark gas and oil plants. Larger circles mean more retired generating capacity. An open circle means we don’t have that figure.</figcaption>
+  </figure>
+
+  <h2>What we asked the spreadsheet</h2>
+
+  <p>The US Energy Information Administration publishes a <a href="https://www.eia.gov/electricity/data/eia860m/">monthly inventory of generators</a>. Open the <a href="https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx">October 2026 workbook</a> and look for plant 2713 on the <em>Retired</em> sheet. You’ll find six machines at L. V. Sutton Steam. Three burned coal and three burned oil. Their nameplates add up to <strong>762.9 MW</strong>.</p>
+
+  <p>Now look for 2713 on the <em>Operating</em> and <em>Planned</em> sheets.</p>
+
+  <p>Nothing.</p>
+
+  <p>Our Python script did exactly that lookup. We had <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/6cc8c2ab51a6091cb7510fc458e43a2e1fc146bb/site/data/meta.json">419 plant IDs</a> with retired generators and no operating or planned units under the same ID. Somewhere between the Python and <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/6cc8c2ab51a6091cb7510fc458e43a2e1fc146bb/site/assets/app.js#L90">line 90 of the JavaScript</a>, “under the same ID” became “on site.”</p>
+
+  <p>Try the lookup again. This time match on latitude and longitude.</p>
+
+  <figure id="sutton" class="demo" data-match="coordinates" hidden>
+    <figcaption id="sutton-title">Which generators turn up at Sutton?</figcaption>
+    <div class="choices" role="group" aria-labelledby="sutton-title">
+      <button type="button" value="id" aria-pressed="false">Plant ID 2713</button>
+      <button type="button" value="coordinates" aria-pressed="true">Same coordinates</button>
+    </div>
+    <div class="timeline" aria-hidden="true">
+      <span>Plant ID</span>
+      <div class="years">
+        <span>2010</span><span style="left:var(--nov13)">2013</span><span style="left:var(--jul17)">2017</span><span>2026</span>
+      </div>
+    </div>
+    <div>Each line tracks one generator during the period shown. The vertical marks are November 2013 and July 2017.</div>
+    <div class="result" role="status" aria-atomic="true"></div>
+  </figure>
+
+  <p>Rows 16,532 through 16,536 on the <em>Operating</em> sheet belong to L. V. Sutton Combined Cycle, plant <strong>58697</strong>. All five generators have exactly the coordinates of the old steam plant. Three came online in November 2013, the month the coal units retired. The other two came online in July 2017, the month the last two oil turbines retired.</p>
+
+  <p>That’s <strong>851 MW</strong> of operating nameplate capacity in the October inventory. <a href="https://news.duke-energy.com/releases/sutton-plant-implosion-showcases-duke-energy-transition-to-cleaner-energy-in-the-carolinas">Duke Energy’s account of the demolition</a> tells us what happened on the ground. The gas plant had been running for more than two years by the time Duke took down the coal plant’s smokestacks.</p>
+
+  <p>We <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/0e4d91146119a4f0da3a8cc066a4bc48e8006de0/scripts/grid.py#L247-L299">widened the search to 100 meters</a>. Of the 419 IDs, 416 had usable coordinates. <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/0e4d91146119a4f0da3a8cc066a4bc48e8006de0/CODE-REVIEW-001.md#nearby-operating-and-planned-plants">Nineteen</a> had another ID with operating or planned equipment that close. We keep both IDs. A hundred meters is close enough to make me look up the other plant. I wouldn’t draw a property line with it.</p>
+
+  <h2>How to lose 14,603.7 MW</h2>
+
+  <p>At Lake Catherine in Arkansas we managed to lose a generator without changing plant IDs.</p>
+
+  <p>Units 1 and 2 were 40 MW apiece. Unit 3 was 119.5 MW. All three retired in December 2013. Unit 4 was still running when the EIA took its October snapshot. At <strong>552.5 MW</strong>, it was bigger than the other three put together. Its scheduled retirement date was December 2027.</p>
+
+  <p>We’d built a watchlist of plants with at least 100 MW scheduled to retire between 2026 and 2030. Lake Catherine was missing.</p>
+
+  <p>The <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/6cc8c2ab51a6091cb7510fc458e43a2e1fc146bb/scripts/10_build_sites.py#L80-L98">first version of the code</a> gave each plant one status. Once 50 MW had retired, a plant with a running generator got <code>retired_partial</code>. The <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/6cc8c2ab51a6091cb7510fc458e43a2e1fc146bb/scripts/20_summarize.py#L15-L19">watchlist query</a> wanted <code>retiring_planned</code>.</p>
+
+  <p>Had the first three units kept running, Unit 4 would have made the list.</p>
+
+  <p>We <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/0e4d91146119a4f0da3a8cc066a4bc48e8006de0/scripts/10_build_sites.py#L376-L378">changed the query</a> to add up the nameplate ratings of the units scheduled to retire in that window and apply the cutoff to that sum. Try raising the cutoff to our original target of 500 MW.</p>
+
+  <figure id="watchlist" class="demo" hidden>
+    <figcaption id="cutoff">Minimum capacity scheduled to retire per plant, 2026–2030</figcaption>
+    <div class="choices" role="group" aria-labelledby="cutoff">
+      <button type="button" value="100" aria-pressed="true">100 MW</button>
+      <button type="button" value="250" aria-pressed="false">250 MW</button>
+      <button type="button" value="500" aria-pressed="false">500 MW</button>
+      <button type="button" value="1000" aria-pressed="false">1,000 MW</button>
+    </div>
+    <div class="comparison" role="status" aria-atomic="true">
+      <div id="original">
+        <div class="tally"><span>Original list</span><strong></strong></div>
+        <div class="track" aria-hidden="true"><span></span></div>
+      </div>
+      <div id="revised">
+        <div class="tally"><span>Corrected list</span><strong></strong></div>
+        <div class="track" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="result"></div>
+    </div>
+    <details>
+      <summary>Which plants did we miss?</summary>
+      <table aria-label="Plants omitted from the original watchlist">
+        <thead><tr><th scope="col">Plant</th><th scope="col">Already retired (MW)</th><th scope="col">Scheduled (MW)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </figure>
+
+  <p>At 100 MW we got <strong>23 plants</strong> back. The input file hadn’t changed by a byte. We’d even had the right number in the <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/6cc8c2ab51a6091cb7510fc458e43a2e1fc146bb/data/processed/sites.csv#L23">original Lake Catherine row</a> all along.</p>
+
+  <p>The <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/0e4d91146119a4f0da3a8cc066a4bc48e8006de0/tests/test_records.py#L37-L45">regression test</a> now insists that 2013 and 2027 both survive the trip through the pipeline, and that the field for the year the plant closed stays blank.</p>
+
+  <h2>Across the Wabash and back</h2>
+
+  <p>What if we split the computing across several smaller sites? We wrote a <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/0e4d91146119a4f0da3a8cc066a4bc48e8006de0/scripts/20_summarize.py#L167-L237">greedy search</a> to try it. Pick a retired plant between 50 and 300 MW. Look within 150 km of it for others in that size range, stay in the same grid region and add the largest qualifying plants first until the sum reaches 500. Skip any plant where our 100-meter check turned up a neighbor.</p>
+
+  <p>The <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/0e4d91146119a4f0da3a8cc066a4bc48e8006de0/data/processed/summary/bundles_multisite_500mw.csv">first result</a> starts at Frank E. Ratts in Indiana with 233.2 MW, crosses the Wabash into Illinois for 153 MW at Hutsonville and comes back to Indiana for 141.9 MW at Broadway. That gives us <strong>528.1 MW</strong>.</p>
+
+  <p>Which way was the power going?</p>
+
+  <p>The generators sent power <em>out</em>. We want to take power <em>in</em>. To do the addition we actually care about, we’d have to ask the utilities how much power they could deliver to a new customer at each of those three addresses, by what date and with what upgrades.</p>
+
+  <p>We checked public records for sales and redevelopment at <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/tree/0e4d91146119a4f0da3a8cc066a4bc48e8006de0/data/curated/reviews">306 plant IDs</a>. We have <a href="https://lispmeister.github.io/AI-energy-arbitrage-opportunities/#bundles">35 single-plant examples and 27 groups</a> that reach 500 MW on retired nameplate. The <code>verified_load_mw</code> column is <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/0e4d91146119a4f0da3a8cc066a4bc48e8006de0/data/processed/summary/stats.json">blank on all 980 records</a>.</p>
+
+  <p>Our first map had a handy <a href="https://github.com/lispmeister/AI-energy-arbitrage-opportunities/blob/6cc8c2ab51a6091cb7510fc458e43a2e1fc146bb/site/assets/app.js#L249-L250">JavaScript idiom</a> for adding up a column with holes in it. Use <code>s.mw || 0</code>. Select Idaho and you got one cement plant, no capacity figure and a statewide total of <strong>0.0 GW</strong>.</p>
+
+  <p>We took that out. The map counts records. The <a href="https://lispmeister.github.io/AI-energy-arbitrage-opportunities/#top">total for verified utility service</a> reads “MW unknown.”</p>
+
+  <h2>Seventy-one meters</h2>
+
+  <p>There’s one more thing to try in the <a href="https://lispmeister.github.io/AI-energy-arbitrage-opportunities/#explorer">project explorer</a>. Search for <strong>Lake Catherine</strong>, open <em>Details</em> and look for the nearby EIA IDs. The fix that found the five generators at Sutton also picked up a neighbor here.</p>
+
+  <p>On the <em>Planned</em> sheet, 71 meters from Unit 4’s coordinates, is plant <strong>69750</strong>, Ironwood Power Station.</p>
+
+  <p>On August 20, four months before we built our map, <a href="https://www.entergy.com/news/entergy-arkansas-breaks-ground-on-ironwood-power-station">Entergy Arkansas broke ground on Ironwood</a>. It’s taking over from Unit 4 on 20 acres of the Lake Catherine property.</p>
+
+  <p>We had a pretty good idea for reusing Entergy’s infrastructure. So did Entergy.</p>
+</main>
+
+<footer class="site-footer">
+  Deeprecursion &middot; Markus Fix &middot; 2026
+</footer>
+
+<script>
+(() => {
+  function bind(figure, update) {
+    const buttons = figure.querySelectorAll('button');
+    function select(chosen) {
+      for (const button of buttons) button.setAttribute('aria-pressed', button === chosen);
+      update(chosen.value);
+    }
+    for (const button of buttons) button.addEventListener('click', () => select(button));
+    select(figure.querySelector('[aria-pressed="true"]'));
+    figure.hidden = false;
+  }
+
+  // October 2026 EIA-860M. Months from January 2010 to the October 2026 snapshot.
+  const sutton = document.getElementById('sutton');
+  const chart = sutton.querySelector('.timeline');
+  const pct = months => (100 * months / 201) + '%';
+  chart.style.setProperty('--nov13', pct(46));
+  chart.style.setProperty('--jul17', pct(90));
+  function lane(id, label, intervals) {
+    const title = document.createElement('div');
+    const plot = document.createElement('div');
+    title.innerHTML = '<strong>' + id + '</strong><small>' + label + '</small>';
+    plot.className = 'lane';
+    if (id === 58697) {
+      title.classList.add('gas');
+      plot.classList.add('gas');
+    }
+    for (const [start, end] of intervals) {
+      const line = document.createElement('i');
+      line.style.marginLeft = pct(start);
+      line.style.width = pct(end - start);
+      plot.append(line);
+    }
+    chart.append(title, plot);
+  }
+  lane(2713, 'Coal × 3', [[0, 46], [0, 46], [0, 46]]);
+  lane(2713, 'Oil × 3', [[0, 86], [0, 90], [0, 90]]);
+  lane(58697, 'Gas × 3', [[46, 201], [46, 201], [46, 201]]);
+  lane(58697, 'Gas × 2', [[90, 201], [90, 201]]);
+  bind(sutton, match => {
+    sutton.dataset.match = match;
+    sutton.querySelector('.result').innerHTML = match === 'id'
+      ? '<strong>6 retired, 0 operating.</strong> The search stops at plant 2713. All six generators retired by July 2017.'
+      : '<strong>6 retired, 5 operating.</strong> At the same coordinates, plant 58697 adds five gas units with 851 MW of nameplate capacity.';
+  });
+
+  // Name, state, previously retired MW, scheduled MW. December 12 watchlist, sorted by scheduled MW.
+  const plants = [
+    ["Rockport", "IN", 0.0, 2600.0], ["Sherburne County", "MN", 765.3, 1704.0],
+    ["Monroe", "MI", 0.0, 1639.8], ["Ormond Beach", "CA", 0.0, 1612.0],
+    ["J H Campbell", "MI", 18.6, 1560.8], ["Craig", "CO", 0.0, 1427.6],
+    ["Belle River", "MI", 0.0, 1395.0], ["Brandon Shores", "MD", 0.0, 1370.2],
+    ["Kincaid Generation LLC", "IL", 0.0, 1319.0], ["Cumberland", "TN", 0.0, 1300.0],
+    ["Winyah", "SC", 0.0, 1275.8], ["Baldwin Energy Complex", "IL", 634.5, 1259.6],
+    ["Comanche", "CO", 382.5, 1252.8], ["Tolk", "TX", 0.0, 1135.8],
+    ["AES Alamitos LLC", "CA", 940.0, 1115.0], ["Columbia", "WI", 0.0, 1112.0],
+    ["Kingston", "TN", 0.0, 1100.0], ["Sioux", "MO", 0.0, 1099.4],
+    ["Victor J Daniel Jr", "MS", 0.0, 1096.6], ["Little Gypsy", "LA", 247.7, 1002.9],
+    ["O W Sommers", "TX", 0.0, 892.0], ["R M Schahfer", "IN", 1096.4, 847.0],
+    ["Eddystone Generating Station", "PA", 707.2, 782.0], ["Herbert A Wagner", "MD", 284.8, 773.7],
+    ["Jeffrey Energy Center", "KS", 0.0, 720.0], ["Marshall", "NC", 0.0, 697.0],
+    ["Johnsonville", "TN", 1893.2, 680.0], ["Cardinal", "OH", 0.0, 650.0],
+    ["South Oak Creek", "WI", 618.0, 641.6], ["Newton", "IL", 617.4, 617.4],
+    ["Allen S King", "MN", 0.0, 598.4], ["J K Spruce", "TX", 0.0, 566.0],
+    ["Lake Catherine", "AR", 199.5, 552.5], ["Michigan City", "IN", 140.0, 540.0],
+    ["Clinch River", "VA", 237.5, 475.0], ["Nichols", "TX", 0.0, 474.7],
+    ["Hayden", "CO", 0.0, 465.4], ["Merrimack", "NH", 0.0, 459.2],
+    ["Waterford 1 & 2", "LA", 445.5, 445.5], ["Springerville", "AZ", 0.0, 424.8],
+    ["Cherokee", "CO", 420.5, 380.8], ["Blue Lake", "MN", 226.8, 332.6],
+    ["Scattergood", "CA", 496.8, 326.4], ["Rawhide", "CO", 0.0, 293.6],
+    ["North Omaha", "NE", 0.0, 291.1], ["Inver Hills", "MN", 0.0, 284.4],
+    ["Fort Churchill", "NV", 0.0, 230.0], ["Dave Johnston", "WY", 0.0, 229.5],
+    ["AES Huntington Beach LLC", "CA", 803.0, 218.0], ["Ray D Nixon", "CO", 0.0, 207.0],
+    ["Cunningham", "NM", 75.0, 190.4], ["Plant X", "TX", 244.0, 190.4],
+    ["Bayboro", "FL", 56.7, 170.1], ["Angus Anson", "SD", 0.0, 166.3],
+    ["Newman", "TX", 0.0, 163.2], ["French Island", "WI", 0.0, 157.6],
+    ["Arsenal Hill", "LA", 0.0, 125.0], ["Maddox", "NM", 0.0, 113.6],
+    ["Sherman Avenue", "NJ", 0.0, 112.8], ["Ben French", "SD", 25.0, 108.0],
+    ["Weleetka", "OK", 53.0, 106.0], ["F B Culley", "IN", 46.0, 103.7],
+    ["Fort Lupton", "CO", 0.0, 100.8]
+  ];
+  const watch = document.getElementById('watchlist');
+  const total = rows => rows.reduce((sum, row) => sum + Math.round(row[3] * 10), 0) / 10;
+  const mw = n => n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  function compare(id, rows) {
+    const group = watch.querySelector(id);
+    group.querySelector('strong').textContent = rows.length + ' plants · ' + mw(total(rows)) + ' MW';
+    group.querySelector('.track span').style.width = (100 * total(rows) / total(plants)) + '%';
+  }
+  bind(watch, cutoff => {
+    const qualifying = plants.filter(row => row[3] >= Number(cutoff));
+    // The original status rule excluded a running plant once at least 50 MW had retired.
+    const original = qualifying.filter(row => row[2] < 50);
+    const missed = qualifying.filter(row => row[2] >= 50);
+    compare('#original', original);
+    compare('#revised', qualifying);
+    const lake = missed.some(row => row[0] === 'Lake Catherine');
+    watch.querySelector('.result').textContent = 'The first query missed ' + mw(total(missed)) +
+      ' MW at ' + missed.length + ' plants. Lake Catherine ' +
+      (lake ? 'is one of them.' : 'falls below this cutoff.');
+    const body = watch.querySelector('tbody');
+    body.replaceChildren();
+    for (const [name, state, retired, scheduled] of missed) {
+      const row = body.insertRow();
+      if (name === 'Lake Catherine') row.className = 'lake';
+      for (const text of [name + ', ' + state, mw(retired), mw(scheduled)]) row.insertCell().textContent = text;
+    }
+  });
+})();
+</script>
+</body>
+</html>
